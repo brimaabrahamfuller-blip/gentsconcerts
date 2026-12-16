@@ -2,6 +2,8 @@
 
 Thank you for helping improve GentsConcerts, a Liberia-focused event discovery and ticketing platform.
 
+GentsConcerts is proprietary software. Contributions are welcome for review, but the repository and its contents may not be copied, redistributed, or reused without written permission. Please read the [LICENSE](LICENSE) before contributing.
+
 ## Before you start
 
 For a new feature or larger change, open an issue first so the scope can be discussed. Small documentation, accessibility, and bug-fix pull requests are welcome when they include a clear explanation and validation steps.
