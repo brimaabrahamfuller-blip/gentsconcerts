@@ -38,6 +38,7 @@ GentsConcerts is the frontend application for Liberia's event hosting and ticket
 
 - Live site: [gentsconcerts.netlify.app](https://gentsconcerts.netlify.app)
 - Backend API: [gentsconcerts-backend.onrender.com](https://gentsconcerts-backend.onrender.com)
+- Public event preview: [gentsconcerts.netlify.app/events](https://gentsconcerts.netlify.app/events)
 
 ### Live preview
 
@@ -45,7 +46,7 @@ The screenshot below was captured from the deployed web application. The current
 
 ![GentsConcerts live authentication entry](docs/screenshots/gentsconcerts-live-entry.jpg)
 
-> The live site currently opens on the authentication entry screen. Public event-discovery screenshots should be added after the event catalogue is available without authentication or after a suitable demo account and public route are documented.
+> The public `/events` route lets visitors browse the event catalogue without an account. Sign-in remains required before purchasing tickets or using account-only features.
 
 ---
 
