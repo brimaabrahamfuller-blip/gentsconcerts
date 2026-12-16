@@ -1,8 +1,18 @@
-# GentsConcerts — Frontend
+# GentsConcerts
 
-Liberia's number one event hosting and ticketing platform — frontend.
+Discover, host, and manage events in Liberia.
 
-Status: WIP · JavaScript (React Native / Expo)
+[![Live demo](https://img.shields.io/badge/live%20demo-gentsconcerts.netlify.app-FEECCD?style=flat&labelColor=031B38)](https://gentsconcerts.netlify.app/events)
+[![Latest release](https://img.shields.io/github/v/release/brimaabrahamfuller-blip/gentsconcerts?display_name=tag&include_prereleases=true)](https://github.com/brimaabrahamfuller-blip/gentsconcerts/releases)
+[![Issues](https://img.shields.io/github/issues/brimaabrahamfuller-blip/gentsconcerts)](https://github.com/brimaabrahamfuller-blip/gentsconcerts/issues)
+
+GentsConcerts is a Liberia-focused event discovery and ticketing platform for attendees, organizers, and local communities. The project helps people find upcoming events, understand ticket options, and gives approved organizers tools to publish and manage events.
+
+**Try the public event catalogue:** [gentsconcerts.netlify.app/events](https://gentsconcerts.netlify.app/events)
+
+The catalogue can be browsed without an account. Sign-in remains required for ticket purchases and account-only features.
+
+Status: **Active development** · JavaScript · React Native · Expo
 
 ---
 
@@ -25,12 +35,13 @@ Status: WIP · JavaScript (React Native / Expo)
 - [Contributing](#contributing)
 - [License & attribution](#license--attribution)
 - [Contact](#contact)
+- [Community health](#community-health)
 
 ---
 
 ## About
 
-GentsConcerts is the frontend application for Liberia's event hosting and ticketing group. It provides event discovery, ticket purchasing, user accounts, and organizer dashboards. This repo contains the client-side application (built with Expo/React Native, exported to web) that communicates with the [GentsConcerts backend API](https://gentsconcerts-backend.onrender.com) (Node.js/Express + MongoDB, deployed on Render).
+GentsConcerts is built for a practical local need: making events easier to discover and helping organizers reach attendees through a focused digital platform. This repository contains the Expo/React Native client, exported to web, and communicates with the [GentsConcerts backend API](https://gentsconcerts-backend.onrender.com) (Node.js/Express + MongoDB, deployed on Render).
 
 ---
 
@@ -42,11 +53,13 @@ GentsConcerts is the frontend application for Liberia's event hosting and ticket
 
 ### Live preview
 
-The screenshot below was captured from the deployed web application. The current public entry point presents the GentsConcerts brand and authentication flow before users reach event and organizer features.
+The screenshot below shows the deployed application entry point. Use the [public event preview](https://gentsconcerts.netlify.app/events) to browse the catalogue without creating an account.
 
 ![GentsConcerts live authentication entry](docs/screenshots/gentsconcerts-live-entry.jpg)
 
 > The public `/events` route lets visitors browse the event catalogue without an account. Sign-in remains required before purchasing tickets or using account-only features.
+
+If you find the project useful, please [star the repository](https://github.com/brimaabrahamfuller-blip/gentsconcerts) and share focused feedback through [Issues](https://github.com/brimaabrahamfuller-blip/gentsconcerts/issues) or [Discussions](https://github.com/brimaabrahamfuller-blip/gentsconcerts/discussions).
 
 ---
 
@@ -198,10 +211,15 @@ npm test
 
 ## Contributing
 
-1. Fork the repo and create a feature branch
-2. Make your changes inside `gentsconcerts-app/`
-3. Test locally with `npx expo start`
-4. Open a pull request against `main` with a clear description of the change
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before starting work.
+
+1. Open or select an issue for the change.
+2. Create a focused feature branch.
+3. Make changes inside `gentsconcerts-app/` when working on the frontend.
+4. Run `npm --prefix gentsconcerts-app test`.
+5. Open a pull request against `main` with validation notes and screenshots for visual changes.
+
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) and report security vulnerabilities using [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -214,3 +232,14 @@ npm test
 ## Contact
 
 For questions about this project, reach out to the GentsConcerts team via email @: gentsconcerts@gmail.com.
+
+---
+
+## Community health
+
+- [Contributing guide](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Report a bug](https://github.com/brimaabrahamfuller-blip/gentsconcerts/issues/new?template=bug_report.md)
+- [Request a feature](https://github.com/brimaabrahamfuller-blip/gentsconcerts/issues/new?template=feature_request.md)
+- [Start a Discussion](https://github.com/brimaabrahamfuller-blip/gentsconcerts/discussions)
