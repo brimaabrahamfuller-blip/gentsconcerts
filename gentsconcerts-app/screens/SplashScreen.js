@@ -39,6 +39,9 @@ export default function SplashScreen({ navigation }) {
           targetRoute = 'EmailVerification';
         } else if (path.includes('event/')) {
           targetRoute = 'EventDetail';
+        } else if (path === '/events' || path === '/events/' || path.startsWith('/events?')) {
+          targetRoute = 'Main';
+          targetParams = { screen: 'Events' };
         } else if (path.includes('profile')) {
           if (user) {
             targetRoute = 'Main';
