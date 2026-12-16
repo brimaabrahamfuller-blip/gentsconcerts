@@ -11,6 +11,7 @@ import UserAvatar from '../components/UserAvatar';
 import Watermark from '../components/Watermark';
 import PageAnimation from '../components/PageAnimation';
 import { getMediaUrl } from '../utils/media';
+const { getEventsFromResponse, getEventListState } = require('../utils/eventState');
 
 const MAX_CONTENT_WIDTH = 1120;
 const API_BASE = config.API_URL;
@@ -92,6 +93,7 @@ export default function EventsScreen({ navigation }) {
   const [isFocused, setIsFocused] = useState(false);
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     fetchEvents();
@@ -99,17 +101,16 @@ export default function EventsScreen({ navigation }) {
 
   const fetchEvents = async () => {
     setLoading(true);
+    setLoadError(false);
     try {
       const response = await fetch(`${API_BASE}/events`);
       const data = await response.json();
-      if (data.success) {
-        setEvents(data.data);
-      } else {
-        setEvents([]);
-      }
+      setEvents(getEventsFromResponse(data));
+      if (!data?.success) setLoadError(true);
     } catch (error) {
       console.error('Fetch Events Error:', error);
       setEvents([]);
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
@@ -177,8 +178,15 @@ export default function EventsScreen({ navigation }) {
 
       <PageAnimation delay={200}>
         {/* Events Grid */}
-        {loading ? (
+        {getEventListState({ loading, events, error: loadError }) === 'loading' ? (
           <ActivityIndicator size="large" color={theme.colors.gold} style={{ marginTop: 50 }} />
+        ) : getEventListState({ loading, events, error: loadError }) === 'error' ? (
+          <View style={styles.emptyContainer}>
+            <Text style={styles.emptyText}>We could not load events right now.</Text>
+            <TouchableOpacity style={styles.retryButton} onPress={fetchEvents} accessibilityRole="button" accessibilityLabel="Retry loading events">
+              <Text style={styles.retryButtonText}>Try again</Text>
+            </TouchableOpacity>
+          </View>
         ) : (
           <FlatList
             data={filteredEvents}
@@ -233,4 +241,6 @@ const styles = StyleSheet.create({
   getTicketsText: { fontSize: 10, color: theme.colors.dark, fontWeight: 'bold' },
   emptyContainer: { marginTop: 100, alignItems: 'center' },
   emptyText: { color: theme.colors.lightGrey, fontSize: 14 },
+  retryButton: { marginTop: 16, paddingHorizontal: 22, paddingVertical: 10, borderRadius: 8, backgroundColor: theme.colors.gold },
+  retryButtonText: { color: theme.colors.dark, fontWeight: '700' },
 });
