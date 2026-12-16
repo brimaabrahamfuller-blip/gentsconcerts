@@ -194,7 +194,7 @@ export default function LoginScreen({ navigation, route }) {
         style={styles.container}
       >
         <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
-          <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
+          <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()} accessibilityRole="button" accessibilityLabel="Go back">
             <Ionicons name="arrow-back" size={24} color={theme.colors.gold} />
           </TouchableOpacity>
 
@@ -206,12 +206,18 @@ export default function LoginScreen({ navigation, route }) {
             <TouchableOpacity 
               style={[styles.tab, activeTab === 'login' && styles.activeTab]}
               onPress={() => setActiveTab('login')}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: activeTab === 'login' }}
+              accessibilityLabel="Login"
             >
               <Text style={[styles.tabText, activeTab === 'login' && styles.activeTabText]}>Login</Text>
             </TouchableOpacity>
             <TouchableOpacity 
               style={[styles.tab, activeTab === 'signup' && styles.activeTab]}
               onPress={() => setActiveTab('signup')}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: activeTab === 'signup' }}
+              accessibilityLabel="Sign up"
             >
               <Text style={[styles.tabText, activeTab === 'signup' && styles.activeTabText]}>Sign Up</Text>
             </TouchableOpacity>
@@ -235,15 +241,15 @@ export default function LoginScreen({ navigation, route }) {
                 onChangeText={setPassword}
               />
               
-              <TouchableOpacity style={styles.forgotBtn} onPress={() => setShowForgotPassword(true)}>
+              <TouchableOpacity style={styles.forgotBtn} onPress={() => setShowForgotPassword(true)} accessibilityRole="button" accessibilityLabel="Forgot password">
                 <Text style={styles.forgotText}>Forgot Password?</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity style={styles.mainBtn} onPress={handleLogin} disabled={loading}>
+              <TouchableOpacity style={styles.mainBtn} onPress={handleLogin} disabled={loading} accessibilityRole="button" accessibilityLabel="Log in" accessibilityState={{ disabled: loading, busy: loading }}>
                 {loading ? <ActivityIndicator color={theme.colors.dark} /> : <Text style={styles.mainBtnText}>Login</Text>}
               </TouchableOpacity>
               
-              <TouchableOpacity style={styles.switchBtn} onPress={() => setActiveTab('signup')}>
+              <TouchableOpacity style={styles.switchBtn} onPress={() => setActiveTab('signup')} accessibilityRole="button" accessibilityLabel="Create a new account">
                 <Text style={styles.switchText}>Don't have an account? <Text style={styles.goldText}>Sign Up</Text></Text>
               </TouchableOpacity>
             </View>
@@ -292,6 +298,9 @@ export default function LoginScreen({ navigation, route }) {
                   <TouchableOpacity 
                     style={[styles.roleBtn, selectedRole === 'attendee' && styles.activeRoleBtn]}
                     onPress={() => setSelectedRole('attendee')}
+                    accessibilityRole="radio"
+                    accessibilityLabel="Fan or attendee"
+                    accessibilityState={{ selected: selectedRole === 'attendee' }}
                   >
                     <Ionicons name="person" size={16} color={selectedRole === 'attendee' ? theme.colors.dark : theme.colors.gold} />
                     <Text style={[styles.roleBtnText, selectedRole === 'attendee' && styles.activeRoleBtnText]}>Fan / Attendee</Text>
@@ -299,6 +308,9 @@ export default function LoginScreen({ navigation, route }) {
                   <TouchableOpacity 
                     style={[styles.roleBtn, selectedRole === 'host' && styles.activeRoleBtn]}
                     onPress={() => setSelectedRole('host')}
+                    accessibilityRole="radio"
+                    accessibilityLabel="Event host"
+                    accessibilityState={{ selected: selectedRole === 'host' }}
                   >
                     <Ionicons name="microphone" size={16} color={selectedRole === 'host' ? theme.colors.dark : theme.colors.gold} />
                     <Text style={[styles.roleBtnText, selectedRole === 'host' && styles.activeRoleBtnText]}>Event Host</Text>
@@ -312,11 +324,11 @@ export default function LoginScreen({ navigation, route }) {
                   : "Create an attendee account to discover events and acquire tickets for the hottest shows in Liberia."}
               </Text>
 
-              <TouchableOpacity style={styles.mainBtn} onPress={handleSignup} disabled={loading}>
+              <TouchableOpacity style={styles.mainBtn} onPress={handleSignup} disabled={loading} accessibilityRole="button" accessibilityLabel="Create account" accessibilityState={{ disabled: loading, busy: loading }}>
                 {loading ? <ActivityIndicator color={theme.colors.dark} /> : <Text style={styles.mainBtnText}>Create Account</Text>}
               </TouchableOpacity>
 
-              <TouchableOpacity style={styles.switchBtn} onPress={() => setActiveTab('login')}>
+              <TouchableOpacity style={styles.switchBtn} onPress={() => setActiveTab('login')} accessibilityRole="button" accessibilityLabel="Return to login">
                 <Text style={styles.switchText}>Already have an account? <Text style={styles.goldText}>Login</Text></Text>
               </TouchableOpacity>
             </View>
@@ -349,6 +361,8 @@ const AuthInput = ({ label, placeholder, icon, secure, value, onChangeText }) =>
           placeholder={placeholder}
           placeholderTextColor="grey"
           secureTextEntry={secure}
+          accessibilityLabel={label}
+          accessibilityHint={secure ? "Secure text field" : undefined}
           value={value}
           onChangeText={onChangeText}
           onFocus={() => setIsFocused(true)}
