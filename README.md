@@ -30,7 +30,7 @@ Status: WIP · JavaScript (React Native / Expo)
 
 ## About
 
-GentsConcerts is the frontend application for Liberia's event hosting and ticketing group. It provides event discovery, ticket purchasing, user accounts, and organizer dashboards. This repo contains the client-side application (built with Expo/React Native, exported to web) that communicates with the [GentsConcerts backend API](#) (Node.js/Express + MongoDB, deployed on Render).
+GentsConcerts is the frontend application for Liberia's event hosting and ticketing group. It provides event discovery, ticket purchasing, user accounts, and organizer dashboards. This repo contains the client-side application (built with Expo/React Native, exported to web) that communicates with the [GentsConcerts backend API](https://gentsconcerts-backend.onrender.com) (Node.js/Express + MongoDB, deployed on Render).
 
 ---
 
@@ -70,8 +70,8 @@ The screenshot below was captured from the deployed web application. The current
 - **Backend:** Node.js / Express, MongoDB — separate repo/service, deployed on [Render](https://render.com)
 - **Email:** [Resend](https://resend.com)
 - **Frontend hosting:** [Netlify](https://netlify.com)
-- **State management:** (Context API / other — update to match actual implementation)
-- **Styling:** React Native StyleSheet (adjust if using NativeWind/Tailwind or other)
+- **State management:** React Context API and Async Storage
+- **Styling:** React Native StyleSheet
 
 ---
 
@@ -96,13 +96,13 @@ npm install
 
 ### Environment variables
 
-Create a `.env` file inside `gentsconcerts-app/` with the following (adjust names to match what the code actually reads):
+Create a `.env` file inside `gentsconcerts-app/` with the variable used by the app configuration:
 
 ```
-API_BASE_URL=https://gentsconcerts-backend.onrender.com
+EXPO_PUBLIC_API_URL=https://gentsconcerts-backend.onrender.com/api
 ```
 
-> Double-check variable names against `app.config.js` / `app.json` and any `process.env` references in the code — Expo web builds require env vars to be exposed correctly at build time.
+Expo exposes variables prefixed with `EXPO_PUBLIC_` to the application at build time. The app falls back to the same API URL when this variable is not set.
 
 ### Running locally
 
